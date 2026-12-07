@@ -15,23 +15,22 @@ export const About = () => {
                                 Sobre.
                             </h1>
                             <h2 className="text-white text-3xl lg:text-2xl text-center">
-                                O meu nome é Lucas Schroeder. Tenho 21 anos e sempre tô programando alguma coisa.
+                                O meu nome é Lucas Schroeder. Tenho 24 anos, sou de Joinville/SC e sempre tô programando alguma coisa.
                             </h2>
                     </div>
                     <div className="order-3 sm:order-2 col-span-2 sm:col-span-1">
                         <div className="flex flex-col gap-5 text-white text-xl lg:text-lg">
-                            <p>Como muitos, cresci na frente de um computador a maior parte da minha vida. Não via nada que me interessava mais do que o digital. </p>
+                            <p>Hoje sou <span className="font-extrabold">engenheiro de software sênior</span>, focado em back-end:
+                                TypeScript e Node.js (NestJS), PostgreSQL, Kafka e RabbitMQ, rodando na AWS.</p>
 
-                            <p>Pegando um conceito abstrato como a criação, eu considero que me identifico muito com isso. <span className="font-extrabold">Desenvolver minhas próprias ferramentas</span>,
-                                ou ajudar os outros com o que eu sabia, sempre foram os meus pilares.  </p>
+                            <p>Vim de e-commerce — páginas de produtos, hotsites — e de fintech, com integrações de pagamento e mensageria.
+                                Essa base me ensinou a construir <span className="font-extrabold">sistemas que aguentam escala</span> sem complicar mais do que precisa.</p>
 
-                            <p>Já me interessei a trabalhar com Design Gráfico, tanto que possuo cursos na área, mas
-                                a chama e o sentimento peculiar da <span className="font-extrabold">programação</span> me desviaram do caminho.</p>
+                            <p>O que mais me diverte são <span className="font-extrabold">agentes de IA</span>: modelos locais rodando na minha RTX 3060 Ti,
+                                MCP, RAG e integrações de verdade. Desse interesse nasceram projetos próprios como o <span className="font-extrabold">Cérbero</span>,
+                                meu assistente pessoal, e o <span className="font-extrabold">Camarim</span>, uma plataforma para streamers.</p>
 
-                            <p>Eu não sei bem quando foi o ponto de partida, mas agradeço o meu eu do passado, por que é algo que eu amo fazer, e me vejo
-                                passando a vida <span className="font-extrabold">criando e desenvolvendo aplicações.</span></p>
-
-                            <p className="text-white text-xl lg:text-lg">Meus hobbies se baseiam em ver filmes recentes, jogos e estudar assuntos relacionados a tecnologia. Sou músico faz anos e toco piano, violão e guitarra.</p>
+                            <p className="text-white text-xl lg:text-lg">Fora do código: jogos, tecnologia e música — toco piano, violão e guitarra faz anos.</p>
                         </div>
                     </div>
                     <div className="order-2 sm:order-3 col-span-2 sm:col-span-1 rounded-xl overflow-hidden"

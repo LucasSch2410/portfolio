@@ -51,30 +51,27 @@ export const AllCards = () => {
         }}>
             <motion.h2 className="text-3xl font-bold text-white" variants={defaultAnimations}
             onMouseEnter={() => setCursorVariant("titles")} onMouseLeave={() => setCursorVariant("default")}
-            >O que estou fazendo no momento</motion.h2>
+            >Experiência</motion.h2>
 
             <div className="flex flex-col sm:flex-row gap-10 mt-6">
                 <motion.div className="w-full sm:w-1/3" variants={defaultAnimations}>
-                    <CardRevealedPointer title={"Faculdade"}>
-                        Estou cursando Análise e Desenvolvimento de Sistemas na Anhanguera. No momento, estou focando os meus estudos em estrutura de dados e algoritmos,
-                        junto com Python e Java. Como o meu desejo é trabalhar com Data Science, já me inscrevi em matérias extra curriculares de Análise de Dados com Python e
-                        no programa de Iniciação Científica.
+                    <CardRevealedPointer title={"Back-end hoje"}>
+                        Atuo como engenheiro de software sênior, construindo serviços back-end com TypeScript e Node.js (NestJS), PostgreSQL como banco principal,
+                        Kafka e RabbitMQ para mensageria, rodando em AWS. Código limpo e mínimo: resolver o problema sem over-engineering.
                     </CardRevealedPointer>
                 </motion.div>
                 <motion.div className="w-full sm:w-2/3" variants={defaultAnimations}>
-                    <CardRevealedPointer title={"Python"}>
-                        Uso Python na maioria dos meus projetos. Por ser uma linguagem versátil, simples e coerente, é a mais usada no meu dia a dia para trabalhos simples. Scrap,
-                        API RESTful e manipulação de imagens são alguns dos meus projetos recentes, bem como Machine Learning e sistemas de busca e aprendizado para jogos simples como
-                        Tic-Tac-Toe. Frameworks e bibliotecas como FASTApi, Flask, pandas e Pillow foram extremamente necessárias na minha jornada como programador.
+                    <CardRevealedPointer title={"E-commerce em escala"}>
+                        Trabalho com e-commerce farmacêutico em larga escala, com integrações VTEX, iFood e pagamentos Cielo, garantindo que pedidos e estoques
+                        conversem entre sistemas com confiança e volume.
                     </CardRevealedPointer>
                 </motion.div>
             </div>
             <motion.div className="mt-10" variants={defaultAnimations}>
-                <CardRevealedPointer title={"Desenvolvimento Web"}>
-                    Trabalho com desenvolvimento web a cerca de dois anos, criando páginas para produtos em um grande webcommerce, hotsites e anúncios de novos produtos para milhares/milhões de pessoas. Meus interesses me lançaram para as
-                    partes mais profundas dos códigos. Criar algoritmos complexos são tão prazerosos como o visual bonito de uma página. Me vi interessado em usar NodeJS e TypeScript para me aperfeiçoar,
-                    bem como construir sistemas completos com banco de dados PostgreSQL ou SQLite. Desenvolver ambas as partes me fez ter uma ideia completa de como as peças se encaixam e como tudo
-                    funciona como um conjunto para entregar uma experiência para o consumidor.
+                <CardRevealedPointer title={"Trajetória"}>
+                    Comecei em e-commerce, criando páginas de produtos e hotsites com Laravel e Vue para milhares de visitantes. Depois passei por uma fintech,
+                    trabalhando com boleto, integrações de pagamento (Cielo/Braspag) e negativação no Serasa, com RabbitMQ orquestrando os fluxos.
+                    Hoje levo essa experiência para sistemas back-end de alta demanda.
                 </CardRevealedPointer>
             </motion.div>
         </motion.div>

@@ -37,22 +37,6 @@ export const Stacks = () => {
 
     const stacks = [
         {
-            name: "Python",
-            image: icons.python
-        },
-        {
-            name: "Flask",
-            image: icons.flask        
-        },
-        {
-            name: "FastAPI",
-            image: icons.fastapi
-        },
-        {
-            name: "JavaScript",
-            image: icons.javascript
-        },
-        {
             name: "TypeScript",
             image: icons.typescript
         },
@@ -61,12 +45,36 @@ export const Stacks = () => {
             image: icons.node
         },
         {
+            name: "NestJS",
+            image: icons.nestjs
+        },
+        {
+            name: "PostgreSQL",
+            image: icons.postgresql
+        },
+        {
+            name: "Kafka",
+            image: icons.apachekafka
+        },
+        {
+            name: "RabbitMQ",
+            image: icons.rabbitmq
+        },
+        {
+            name: "AWS",
+            image: icons.aws
+        },
+        {
+            name: "Docker",
+            image: icons.docker
+        },
+        {
             name: "React",
             image: icons.react
         },
         {
-            name: "Styled Components",
-            image: icons.styled
+            name: "JavaScript",
+            image: icons.javascript
         },
         {
             name: "Tailwind",
@@ -75,14 +83,6 @@ export const Stacks = () => {
         {
             name: "Linux",
             image: icons.linux
-        },
-        {
-            name: "GitHub",
-            image: icons.github
-        },
-        {
-            name: "PostgreSQL",
-            image: icons.postgresql
         }
     ]
 
