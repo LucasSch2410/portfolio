@@ -35,7 +35,7 @@ export const About = () => {
                     </div>
                     <div className="order-2 sm:order-3 col-span-2 sm:col-span-1 rounded-xl overflow-hidden"
                     onMouseEnter={() => setCursorVariant("contact")} onMouseLeave={() => setCursorVariant("default")}>
-                        <img src={profile_pic} alt="Lucas Schroeder" width={800} height={800} decoding="async" />
+                        <img src={profile_pic} alt="Lucas Schroeder" width={400} height={400} decoding="async" className="w-full" />
                     </div>
                 </div>
             </motion.section>
