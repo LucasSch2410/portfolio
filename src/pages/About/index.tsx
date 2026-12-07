@@ -1,4 +1,4 @@
-import { default as profile_pic } from "../../assets/profile-pic.jpeg"
+import { default as profile_pic } from "../../assets/profile-pic.webp"
 import { useMouseContext } from "../../context/mouseContext";
 import { motion } from "framer-motion";
 
@@ -35,7 +35,7 @@ export const About = () => {
                     </div>
                     <div className="order-2 sm:order-3 col-span-2 sm:col-span-1 rounded-xl overflow-hidden"
                     onMouseEnter={() => setCursorVariant("contact")} onMouseLeave={() => setCursorVariant("default")}>
-                        <img src={profile_pic} alt="Lucas Schroeder"/>
+                        <img src={profile_pic} alt="Lucas Schroeder" width={800} height={800} decoding="async" />
                     </div>
                 </div>
             </motion.section>
