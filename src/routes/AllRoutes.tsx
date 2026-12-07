@@ -11,6 +11,8 @@ import { useMouseContext } from '../context/mouseContext';
 // Projetos (Swiper + imagens) e Sobre carregam sob demanda, fora do bundle inicial
 const Projects = lazy(() => import('../pages/Projects').then(m => ({ default: m.Projects })));
 const About = lazy(() => import('../pages/About').then(m => ({ default: m.About })));
+const Lab = lazy(() => import('../pages/Lab').then(m => ({ default: m.Lab })));
+const Wall = lazy(() => import('../pages/Wall').then(m => ({ default: m.Wall })));
 
 export default function AllRoutes() {
     const refMouse = React.useRef(null);
@@ -24,6 +26,8 @@ export default function AllRoutes() {
                     <Routes>
                         <Route path="/" element={<Home />} />
                         <Route path="/projects" element={<Projects />} />
+                        <Route path="/lab" element={<Lab />} />
+                        <Route path="/wall" element={<Wall />} />
                         <Route path="/about" element={<About />} />
                         <Route path="/*" element={<NotFound/>} />
                     </Routes>

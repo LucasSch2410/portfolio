@@ -73,6 +73,14 @@ export const AnimatedTabs = () => {
             value: "/projects",
         },
         {
+            title: "Lab",
+            value: "/lab",
+        },
+        {
+            title: "The Wall",
+            value: "/wall",
+        },
+        {
             title: "Sobre",
             value: "/about",
         },

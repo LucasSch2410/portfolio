@@ -93,3 +93,6 @@ body::-webkit-scrollbar-thumb:hover {
 .swiper-pagination-bullet-active {
     background-color: #838383 !important; 
 }
+.cursor-draw {
+    cursor: crosshair !important;
+}
