@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { cn } from "../../utils/cn";
 import { useMouseContext } from "../../context/mouseContext";
+import { labProjects } from "../../pages/Lab/projects";
 
 type Tab = {
     title: string;
@@ -72,10 +73,7 @@ export const AnimatedTabs = () => {
             title: "Projetos",
             value: "/projects",
         },
-        {
-            title: "Lab",
-            value: "/lab",
-        },
+        ...(labProjects.length ? [{ title: "Lab", value: "/lab" }] : []),
         {
             title: "The Wall",
             value: "/wall",

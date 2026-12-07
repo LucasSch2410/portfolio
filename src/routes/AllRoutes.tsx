@@ -7,6 +7,7 @@ import { Footer } from '../components/Footer/Footer'
 import { Mouse } from '../components/Mouse/Mouse';
 import { NotFound } from '../pages/NotFound';
 import { useMouseContext } from '../context/mouseContext';
+import { labProjects } from '../pages/Lab/projects';
 
 // Projetos (Swiper + imagens) e Sobre carregam sob demanda, fora do bundle inicial
 const Projects = lazy(() => import('../pages/Projects').then(m => ({ default: m.Projects })));
@@ -26,7 +27,7 @@ export default function AllRoutes() {
                     <Routes>
                         <Route path="/" element={<Home />} />
                         <Route path="/projects" element={<Projects />} />
-                        <Route path="/lab" element={<Lab />} />
+                        {labProjects.length > 0 && <Route path="/lab" element={<Lab />} />}
                         <Route path="/wall" element={<Wall />} />
                         <Route path="/about" element={<About />} />
                         <Route path="/*" element={<NotFound/>} />

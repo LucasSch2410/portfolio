@@ -2,7 +2,7 @@ import { useMouseContext } from "../../context/mouseContext";
 
 // Mais recente primeiro
 const entries = [
-    { date: "2026-12", text: "Redesign 2026: site mais leve, Lab, The Wall e este changelog" },
+    { date: "2026-12", text: "Redesign 2026: site mais leve, The Wall e este changelog" },
     { date: "2024-07", text: "Entrei na Seth: cobrança com Pix, boleto e cartão" },
     { date: "2024-03", text: "Primeira versão deste portfolio no ar" },
     { date: "2022-08", text: "Primeiro emprego como dev, na Pichau" },
