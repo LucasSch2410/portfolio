@@ -1,6 +1,5 @@
-import { CalendarBlank, ArrowUpRight } from "@phosphor-icons/react";
-import { BLOG_URL, CALENDLY_URL } from "../../config";
-import { openCalendly } from "../../utils/calendly";
+import { ArrowUpRight } from "@phosphor-icons/react";
+import { BLOG_URL } from "../../config";
 import { useMouseContext } from "../../context/mouseContext";
 
 const previousRoles = [
@@ -24,19 +23,10 @@ export const Career = () => {
                     <li key={company}><span className="font-mono text-neutral-500">{period}</span> · {role} @ {company}</li>
                 ))}
             </ul>
-            {(CALENDLY_URL || BLOG_URL) && (
-                <div className="flex flex-wrap gap-3">
-                    {CALENDLY_URL && (
-                        <button className={buttonClass} onClick={() => openCalendly(CALENDLY_URL)} {...hover}>
-                            <CalendarBlank /> Agendar uma conversa
-                        </button>
-                    )}
-                    {BLOG_URL && (
-                        <a className={buttonClass} href={BLOG_URL} target="_blank" rel="noreferrer" {...hover}>
-                            Blog <ArrowUpRight />
-                        </a>
-                    )}
-                </div>
+            {BLOG_URL && (
+                <a className={`${buttonClass} w-fit`} href={BLOG_URL} target="_blank" rel="noreferrer" {...hover}>
+                    Blog <ArrowUpRight />
+                </a>
             )}
         </div>
     );
