@@ -2,6 +2,7 @@ import { motion, useAnimation, useInView } from "framer-motion"
 import { useEffect, useRef } from "react";
 import * as icons from "../../utils/tinyIconHandler"
 import { useMouseContext } from "../../context/mouseContext";
+import { NowPlaying } from "../NowPlaying/NowPlaying";
 
 export const Footer = () => {
     
@@ -117,6 +118,7 @@ export const Footer = () => {
                         </motion.div>
                     ))}
                 </div>
+                <NowPlaying />
             </motion.div>
         </motion.footer>
     )
