@@ -12,9 +12,9 @@ export const Home = () => {
 
             <section className="max-w-5xl flex flex-col lg:flex-row gap-16 lg:gap-20 mx-auto mt-6 lg:mt-14">
                 <div className="w-full lg:w-1/2">
-                    <AnimatedText once text={["Meu nome é Lucas Schroeder.", "Sou um desenvolvedor web com dois anos de experiência e estou cursando o último semestre da faculdade de Análise e Desenvolvimento de sistemas.",
-                        "Tenho sólidos conhecimentos em desenvolvimentos de aplicações web usando JavaScript, TypeScript, NodeJS e React.",
-                        "Estudando Python e Java no momento. Interessado em linguagens orientada a objetos e Data Science/AI."]}
+                    <AnimatedText once text={["Meu nome é Lucas Schroeder.", "Sou engenheiro de software sênior, focado em back-end com TypeScript, Node.js (NestJS), PostgreSQL, Kafka e RabbitMQ na AWS.",
+                        "Já construí sistemas de e-commerce e fintech em escala, com integrações de pagamento e mensageria.",
+                        "No tempo livre, crio projetos próprios como o Cérbero e o Camarim, explorando agentes de IA."]}
                         el="p" className="text-xl lg:text-xl font-medium text-neutral-300" />
                 </div>
 
