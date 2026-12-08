@@ -3,6 +3,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { hasRedis, redis } from "./_redis.js";
 
 const MAX_IMAGE = 60_000; // caracteres do data URL
+const MAX_NAME = 30;
 const POSTS_PER_HOUR = 3; // por visitante
 const REPORTS_TO_HIDE = 3; // denúncias que tiram o desenho do mural
 const SHOWN = 40;
@@ -18,8 +19,8 @@ const visitor = request => createHash("sha256")
 export async function GET() {
     if (!hasRedis) return Response.json({ configured: false, drawings: [] });
     const [ids] = await redis(["ZREVRANGE", "wall:ids", 0, SHOWN - 1]);
-    const rows = ids.length ? await redis(...ids.map(id => ["HMGET", `wall:d:${id}`, "img", "likes"])) : [];
-    const drawings = ids.map((id, i) => ({ id, img: rows[i][0], likes: Number(rows[i][1] ?? 0) }));
+    const rows = ids.length ? await redis(...ids.map(id => ["HMGET", `wall:d:${id}`, "img", "likes", "name"])) : [];
+    const drawings = ids.map((id, i) => ({ id, img: rows[i][0], likes: Number(rows[i][1] ?? 0), name: rows[i][2] ?? "" }));
     return Response.json({ configured: true, drawings }, { headers: { "Cache-Control": "s-maxage=10" } });
 }
 
@@ -33,13 +34,15 @@ export async function POST(request) {
         if (img.length > MAX_IMAGE || !/^data:image\/(webp|png);base64,[A-Za-z0-9+/=]+$/.test(img)) {
             return error("Desenho inválido ou grande demais.");
         }
+        // Nome opcional: sem caracteres de controle e com espaços juntados
+        const name = String(body.name ?? "").replace(/[\p{C}]/gu, "").replace(/\s+/g, " ").trim().slice(0, MAX_NAME);
         const limitKey = `wall:rl:${who}`;
         const [, count] = await redis(["SET", limitKey, 0, "NX", "EX", 3600], ["INCR", limitKey]);
         if (count > POSTS_PER_HOUR) return error(`Limite de ${POSTS_PER_HOUR} desenhos por hora.`, 429);
 
         const id = randomUUID().slice(0, 8);
-        await redis(["HSET", `wall:d:${id}`, "img", img, "likes", 0, "reports", 0], ["ZADD", "wall:ids", Date.now(), id]);
-        return Response.json({ id, img, likes: 0 }, { status: 201 });
+        await redis(["HSET", `wall:d:${id}`, "img", img, "name", name, "likes", 0, "reports", 0], ["ZADD", "wall:ids", Date.now(), id]);
+        return Response.json({ id, img, name, likes: 0 }, { status: 201 });
     }
 
     if (body.action === "like" || body.action === "report") {
