@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 interface Drawing {
     id: string;
     img: string;
+    name: string;
     likes: number;
 }
 
@@ -23,6 +24,7 @@ export const Wall = () => {
     const [color, setColor] = useState("#111111");
     const [brush, setBrush] = useState(6);
     const [erasing, setErasing] = useState(false);
+    const [name, setName] = useState("");
     const [drawings, setDrawings] = useState<Drawing[]>([]);
     const [online, setOnline] = useState(false);
     const [touched, setTouched] = useState<Set<string>>(new Set());
@@ -64,7 +66,7 @@ export const Wall = () => {
     const publish = async () => {
         const img = canvas.current!.toDataURL("image/webp", 0.6);
         try {
-            const drawing = await send({ action: "create", img });
+            const drawing = await send({ action: "create", img, name });
             setDrawings([drawing, ...drawings]);
             clear();
             toast.success("Desenho publicado!");
@@ -111,15 +113,18 @@ export const Wall = () => {
                     </label>
                     <button className={`${tool} ${erasing ? "bg-neutral-700" : ""}`} onClick={() => setErasing(!erasing)}><Eraser /> Borracha</button>
                     <button className={tool} onClick={clear}><Trash /> Limpar</button>
+                    <input value={name} onChange={e => setName(e.target.value)} maxLength={30} placeholder="Seu nome (opcional)"
+                        className="rounded-full border border-neutral-700 bg-transparent px-3 py-1 text-lg lg:text-sm text-neutral-200 placeholder:text-neutral-500" />
                     <button className={`${tool} bg-neutral-100 !text-neutral-900 disabled:opacity-40`} disabled={!online} onClick={publish}>Publicar</button>
                     {!online && <p className="w-full text-lg lg:text-sm text-neutral-500">O mural ainda não está ligado, então dá para desenhar mas não publicar.</p>}
                 </div>
             </section>
 
             <section className="grid grid-cols-2 gap-4 pb-8 sm:grid-cols-3 lg:grid-cols-4">
-                {drawings.map(({ id, img, likes }) => (
+                {drawings.map(({ id, img, name, likes }) => (
                     <div key={id} className="overflow-hidden rounded-xl border border-neutral-700 bg-neutral-900">
-                        <img src={img} alt="Desenho de um visitante" width={SIZE} height={SIZE} loading="lazy" className="w-full bg-white" />
+                        <img src={img} alt={`Desenho de ${name || "um visitante"}`} width={SIZE} height={SIZE} loading="lazy" className="w-full bg-white" />
+                        <p className="truncate px-2 pt-2 text-lg lg:text-sm text-neutral-400">{name || "Anônimo"}</p>
                         <div className="flex items-center justify-between p-2 text-lg lg:text-sm text-neutral-300">
                             <button className="flex items-center gap-1" onClick={() => react(id, "like")}>
                                 <Heart weight={touched.has(`like:${id}`) ? "fill" : "regular"} /> {likes}
