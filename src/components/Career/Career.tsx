@@ -1,6 +1,5 @@
 import { ArrowUpRight } from "@phosphor-icons/react";
 import { BLOG_URL } from "../../config";
-import { useMouseContext } from "../../context/mouseContext";
 
 const previousRoles = [
     { company: "Seth", role: "Desenvolvedor Web", period: "2024 – 2025" },
@@ -10,9 +9,6 @@ const previousRoles = [
 const buttonClass = "flex items-center gap-2 rounded-full border border-neutral-700 bg-neutral-900 px-4 py-2 text-lg lg:text-sm text-neutral-100 hover:bg-neutral-800";
 
 export const Career = () => {
-    const { setCursorVariant } = useMouseContext();
-    const hover = { onMouseEnter: () => setCursorVariant("contact"), onMouseLeave: () => setCursorVariant("default") };
-
     return (
         <div className="flex flex-col gap-4">
             <span className="w-fit rounded-full border border-neutral-700 bg-neutral-900 px-3 py-1 text-lg lg:text-sm text-neutral-200">
@@ -24,7 +20,7 @@ export const Career = () => {
                 ))}
             </ul>
             {BLOG_URL && (
-                <a className={`${buttonClass} w-fit`} href={BLOG_URL} target="_blank" rel="noreferrer" {...hover}>
+                <a className={`${buttonClass} w-fit`} href={BLOG_URL} target="_blank" rel="noreferrer">
                     Blog <ArrowUpRight />
                 </a>
             )}

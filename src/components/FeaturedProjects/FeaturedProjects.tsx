@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { useMouseContext } from "../../context/mouseContext";
 
 const animation = {
     hidden: {
@@ -30,21 +29,17 @@ const projects = [
 ];
 
 export const FeaturedProjects = () => {
-    const { setCursorVariant } = useMouseContext();
-
     return (
         <motion.div variants={animation} initial="hidden" whileInView="visible"
             viewport={{ amount: 0.2, once: true }}>
-            <h2 className="text-3xl lg:text-4xl font-bold text-white pb-5 w-fit"
-                onMouseEnter={() => setCursorVariant("titles")} onMouseLeave={() => setCursorVariant("default")}>
+            <h2 className="text-3xl lg:text-4xl font-bold text-white pb-5 w-fit">
                 Projetos próprios
             </h2>
             <div className="flex flex-col sm:grid sm:grid-cols-2 gap-7 sm:gap-5">
                 {projects.map((project, projectIndex) => (
                     <motion.div className="flex flex-col bg-neutral-900 border border-neutral-700 rounded-xl p-4"
                         variants={animation} key={projectIndex} whileHover={{ scale: 1.02 }}>
-                        <h3 className="font-bold text-neutral-200 text-2xl lg:text-xl"
-                            onMouseEnter={() => setCursorVariant("contact")} onMouseLeave={() => setCursorVariant("default")}>
+                        <h3 className="font-bold text-neutral-200 text-2xl lg:text-xl">
                             {project.name}
                         </h3>
                         <p className="text-neutral-400 text-lg lg:text-sm leading-[1.5] mt-2 mb-4">{project.description}</p>

@@ -2,12 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-*, a, button {
-    @media (min-width: 768px) {
-        cursor: none !important;
-    }
-}
-
 :root {
     --background-color-dark: #0a0a0a;
     font-size: 12px;
@@ -20,42 +14,6 @@
 body {
     background-color: var(--background-color-dark);
     font-family: "Manrope", sans-serif;
-}
-
-.circle {
-    @media (min-width: 768px) {
-        position: fixed;
-        z-index: 100;
-        display: flex;
-        flex-flow: row;
-        align-content: center;
-        justify-content: center;
-        top: 0;
-        left: 0;
-        height: 10px;
-        width: 10px;
-        border-radius: 200px;
-        pointer-events: none;
-        color: #fff;
-        text-align: center;
-        font-size: 16px;
-        mix-blend-mode: difference;
-        opacity: 0;
-    }
-}
-
-.contact {
-    mix-blend-mode: normal;
-    border: 2px solid #000;
-}
-
-.cursorText {
-    @media (min-width: 768px) {
-        flex: auto;
-        font-size: inherit;
-        pointer-events: none;
-        margin: auto;
-    }
 }
 
 body::-webkit-scrollbar {
@@ -83,11 +41,6 @@ body::-webkit-scrollbar-thumb:hover {
     color: #838383 !important;
     fill: #838383 !important;
     stroke: #838383 !important;
-}
-
-.swiper-button-next::after,
-.swiper-button-prev::after {
-    cursor: none;
 }
 
 .swiper-pagination-bullet-active {

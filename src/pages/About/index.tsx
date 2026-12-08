@@ -1,16 +1,12 @@
 import { default as profile_pic } from "../../assets/profile-pic.webp"
-import { useMouseContext } from "../../context/mouseContext";
 import { motion } from "framer-motion";
 
 export const About = () => {
-    const {setCursorVariant} = useMouseContext();
-
     return (
         <main className="max-w-5xl mx-auto flex-col py-6 px-10 md:px-0">
             <motion.section className="max-w-5xl flex flex-col justify-start py-8" initial={{ scale: 0.2 }} animate={{ scale: 1 }} transition={{ type: "spring", damping: 48, stiffness: 400,  mass: 2.3 }}>
                 <div className="grid grid-cols-2 flex-col-reverse lg:flex-row gap-10">
-                    <div className="order-1 col-span-2 flex flex-col gap-8 sm:w-1/2 mx-auto"
-                        onMouseEnter={() => setCursorVariant("titles")} onMouseLeave={() => setCursorVariant("default")}>
+                    <div className="order-1 col-span-2 flex flex-col gap-8 sm:w-1/2 mx-auto">
                             <h1 className="text-white text-6xl lg:text-5xl text-center">
                                 Sobre.
                             </h1>
@@ -33,8 +29,7 @@ export const About = () => {
                             <p className="text-white text-xl lg:text-lg">Fora do código: jogos, tecnologia e música — toco piano, violão e guitarra faz anos.</p>
                         </div>
                     </div>
-                    <div className="order-2 sm:order-3 col-span-2 sm:col-span-1 rounded-xl overflow-hidden"
-                    onMouseEnter={() => setCursorVariant("contact")} onMouseLeave={() => setCursorVariant("default")}>
+                    <div className="order-2 sm:order-3 col-span-2 sm:col-span-1 rounded-xl overflow-hidden">
                         <img src={profile_pic} alt="Lucas Schroeder" width={400} height={400} decoding="async" className="w-full" />
                     </div>
                 </div>
