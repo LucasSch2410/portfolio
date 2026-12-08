@@ -19,6 +19,7 @@
 - [Projetos](https://lucas-schroeder.com/projects): projetos e repositórios
 - [Sobre](https://lucas-schroeder.com/about): quem é o Lucas
 - [The Wall](https://lucas-schroeder.com/wall): mural de desenhos dos visitantes
+- [Blog](https://blog.lucas-schroeder.com/): textos sobre back-end e agentes de IA ([resumo para IA](https://blog.lucas-schroeder.com/llms.txt))
 
 ## Contato
 
