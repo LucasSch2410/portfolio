@@ -1,5 +1,3 @@
-import { useMouseContext } from "../../context/mouseContext";
-
 // Mais recente primeiro
 const entries = [
     { date: "2026-12", text: "Redesign 2026: site mais leve, The Wall e este changelog" },
@@ -9,12 +7,9 @@ const entries = [
 ];
 
 export const Changelog = () => {
-    const { setCursorVariant } = useMouseContext();
-
     return (
         <div>
-            <h2 className="text-3xl font-bold text-white w-fit"
-                onMouseEnter={() => setCursorVariant("titles")} onMouseLeave={() => setCursorVariant("default")}>
+            <h2 className="text-3xl font-bold text-white w-fit">
                 Changelog
             </h2>
             <ol className="mt-6 border-l border-neutral-700 font-mono text-lg lg:text-sm">

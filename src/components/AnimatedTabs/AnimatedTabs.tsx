@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { cn } from "../../utils/cn";
-import { useMouseContext } from "../../context/mouseContext";
 import { labProjects } from "../../pages/Lab/projects";
 
 type Tab = {
@@ -23,7 +22,6 @@ function Tabs({
 }): JSX.Element {
     const [activeIdx, setActiveIdx] = useState<string>("");
 
-    const {setCursorVariant} = useMouseContext();
 
     return (
         <div
@@ -33,7 +31,7 @@ function Tabs({
             )}
         >
             {tabs.map((tab, tabIndex) => (
-                <Link to={tab.value} key={tabIndex} onMouseEnter={() => setCursorVariant("contact")} onMouseLeave={() => setCursorVariant("default")}>
+                <Link to={tab.value} key={tabIndex}>
                     <button
                         onClick={() => setActiveIdx(tab.value)}
                         className={cn(
