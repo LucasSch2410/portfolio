@@ -1,0 +1,26 @@
+# Lucas Schroeder
+
+> Engenheiro de software sênior de Joinville/SC, Brasil. Back-end com TypeScript e Node.js (NestJS), PostgreSQL, Kafka e RabbitMQ na AWS. Gosta de agentes de IA, modelos locais, MCP e RAG.
+
+## Carreira
+
+- Hoje: Engenheiro de Software Sênior na CLAMED Farmácias
+- 2024 – 2025: Desenvolvedor Web na Seth (cobrança com Pix, boleto e cartão)
+- 2022 – 2024: Desenvolvedor Web na Pichau
+
+## Projetos próprios
+
+- Camarim: plataforma para streamers, com painel multiplataforma, overlay para OBS, chat combinado, SDK de integração, comunidade e agente de IA com Pix.
+- Cérbero: assistente pessoal com IA numa VPS própria, com memória persistente, tarefas agendadas e integrações com WhatsApp e Google Workspace.
+
+## Páginas
+
+- [Início](https://lucas-schroeder.com/): apresentação, carreira, stacks e changelog
+- [Projetos](https://lucas-schroeder.com/projects): projetos e repositórios
+- [Sobre](https://lucas-schroeder.com/about): quem é o Lucas
+- [The Wall](https://lucas-schroeder.com/wall): mural de desenhos dos visitantes
+
+## Contato
+
+- [LinkedIn](https://www.linkedin.com/in/schroederdev/)
+- [GitHub](https://github.com/lucasSch2410/)
