@@ -1,23 +1,12 @@
 // The Wall: desenhos dos visitantes, guardados num Redis da Upstash (integração da Vercel).
 import { createHash, randomUUID } from "node:crypto";
+import { hasRedis, redis } from "./_redis.js";
 
-const REDIS_URL = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
-const REDIS_TOKEN = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
 const MAX_IMAGE = 60_000; // caracteres do data URL
 const POSTS_PER_HOUR = 3; // por visitante
 const REPORTS_TO_HIDE = 3; // denúncias que tiram o desenho do mural
 const SHOWN = 40;
 const MONTH = 60 * 60 * 24 * 30;
-
-const redis = async (...commands) => {
-    const res = await fetch(`${REDIS_URL}/pipeline`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${REDIS_TOKEN}` },
-        body: JSON.stringify(commands),
-    });
-    if (!res.ok) throw new Error(`redis ${res.status}`);
-    return (await res.json()).map(r => r.result);
-};
 
 const error = (message, status = 400) => Response.json({ error: message }, { status });
 
@@ -27,7 +16,7 @@ const visitor = request => createHash("sha256")
     .digest("hex").slice(0, 16);
 
 export async function GET() {
-    if (!REDIS_URL) return Response.json({ configured: false, drawings: [] });
+    if (!hasRedis) return Response.json({ configured: false, drawings: [] });
     const [ids] = await redis(["ZREVRANGE", "wall:ids", 0, SHOWN - 1]);
     const rows = ids.length ? await redis(...ids.map(id => ["HMGET", `wall:d:${id}`, "img", "likes"])) : [];
     const drawings = ids.map((id, i) => ({ id, img: rows[i][0], likes: Number(rows[i][1] ?? 0) }));
@@ -35,7 +24,7 @@ export async function GET() {
 }
 
 export async function POST(request) {
-    if (!REDIS_URL) return error("O mural ainda não está ligado.", 503);
+    if (!hasRedis) return error("O mural ainda não está ligado.", 503);
     const body = await request.json().catch(() => ({}));
     const who = visitor(request);
 

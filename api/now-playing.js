@@ -1,6 +1,11 @@
-// "Tocando agora" do Spotify. Precisa de SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET e SPOTIFY_REFRESH_TOKEN
-// (escopos user-read-currently-playing e user-read-recently-played).
-const { SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN } = process.env;
+// "Tocando agora" do Spotify. Precisa de SPOTIFY_CLIENT_ID e SPOTIFY_CLIENT_SECRET; o refresh token
+// vem de SPOTIFY_REFRESH_TOKEN ou do Redis, gravado por /api/spotify-callback.
+import { hasRedis, redis } from "./_redis.js";
+
+const { SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET } = process.env;
+
+const refreshToken = async () =>
+    process.env.SPOTIFY_REFRESH_TOKEN ?? (hasRedis ? (await redis(["GET", "spotify:refresh"]))[0] : null);
 
 const reply = (body, status = 200) =>
     Response.json(body, { status, headers: { "Cache-Control": "s-maxage=30, stale-while-revalidate=60" } });
@@ -14,12 +19,13 @@ const toTrack = (track, isPlaying) => ({
 });
 
 export async function GET() {
-    if (!SPOTIFY_CLIENT_ID || !SPOTIFY_CLIENT_SECRET || !SPOTIFY_REFRESH_TOKEN) return reply({ configured: false });
+    const token = SPOTIFY_CLIENT_ID && SPOTIFY_CLIENT_SECRET && await refreshToken();
+    if (!token) return reply({ configured: false });
 
     const tokenRes = await fetch("https://accounts.spotify.com/api/token", {
         method: "POST",
         headers: { Authorization: `Basic ${Buffer.from(`${SPOTIFY_CLIENT_ID}:${SPOTIFY_CLIENT_SECRET}`).toString("base64")}` },
-        body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: SPOTIFY_REFRESH_TOKEN }),
+        body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: token }),
     });
     if (!tokenRes.ok) return reply({ error: "spotify_token" }, 502);
     const { access_token } = await tokenRes.json();
